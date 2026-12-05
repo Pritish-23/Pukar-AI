@@ -1,0 +1,18 @@
+# Local pre-commit hooks. They run the ruff and mypy installed in the project
+# venv (versions pinned in constraints.txt), so local checks and CI agree.
+# Activate the venv before committing.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        entry: ruff check .
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: mypy
+        name: mypy (strict types)
+        entry: mypy src
+        language: system
+        pass_filenames: false
+        always_run: true

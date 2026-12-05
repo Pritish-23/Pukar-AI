@@ -1,0 +1,44 @@
+# Pecuniary jurisdiction of Consumer Commissions (tier thresholds).
+# Read by src/pukar/rules/jurisdiction.py via config_loader.py.
+# Amounts are quoted strings so they are parsed straight into Decimal (never float).
+
+version: "1.0.0"
+source_url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1786342"
+verified_on: 2026-11-28
+
+rule_name: "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021"
+notified_on: 2021-12-30
+currency: "INR"
+basis: "Value of the goods or services paid as consideration (not the claim amount)"
+
+verification_notes: >-
+  Tier values checked on 2026-11-28 against the PIB press release (PRID 1786342,
+  via a saved copy) and the rules text as reproduced by secondary sites. A
+  secondary source reported no amending notification as of 2026-10-03; the
+  owner should re-confirm on the Department of Consumer Affairs or eGazette
+  website. The statutory provision for the State tier is to be confirmed
+  against the Act text in Phase 2.
+
+tiers:
+  - tier: DISTRICT
+    rule: "Rule 3"
+    statutory_basis: "Proviso to Section 34(1), Consumer Protection Act, 2019"
+    max_inclusive: "5000000"      # Rs 50 lakh
+
+  - tier: STATE
+    rule: "Rule 4"
+    statutory_basis: "Section 47, Consumer Protection Act, 2019 (confirm in Phase 2)"
+    min_exclusive: "5000000"      # more than Rs 50 lakh
+    max_inclusive: "20000000"     # up to Rs 2 crore
+
+  - tier: NATIONAL
+    rule: "Rule 5"
+    statutory_basis: "Proviso to Section 58(1)(a)(i), Consumer Protection Act, 2019"
+    min_exclusive: "20000000"     # more than Rs 2 crore
+
+# Older articles quote these figures. They are OUTDATED and must not be used.
+superseded:
+  - description: "Original limits under the Act before the 2021 Rules"
+    district_max_inclusive: "10000000"    # Rs 1 crore
+    state_max_inclusive: "100000000"      # Rs 10 crore
+    superseded_by: "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021"

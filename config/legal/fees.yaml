@@ -1,0 +1,76 @@
+# Complaint fee slabs for consumer complaints (District / State / National).
+# Read by src/pukar/rules/fees.py via config_loader.py.
+# Amounts are quoted strings so they are parsed straight into Decimal (never float).
+# Boundary convention ("Above X and upto Y"): X is excluded, Y is included.
+
+version: "1.0.0"
+source_url: "https://egazette.gov.in/WriteReadData/2023/248158.pdf"
+verified_on: 2026-11-28
+
+rule_name: "Consumer Protection (Consumer Disputes Redressal Commissions) Rules, 2020, rule 7(2), Table as substituted in 2023"
+notification: "G.S.R. 606(E), Consumer Protection (Consumer Disputes Redressal Commissions) (Amendment) Rules, 2023"
+notified_on: 2023-08-17
+currency: "INR"
+basis: "Value of goods or services paid as consideration"
+
+verification_notes: >-
+  All 11 rows copied on 2026-11-28 from the Gazette of India (Extraordinary)
+  notification G.S.R. 606(E) dated 17 August 2023, which substituted the Table
+  in rule 7(2). The Gazette notes the 2020 rules were previously last amended
+  by G.S.R. 892(E) of 21 December 2022. No later amendment was found in
+  searches; the owner should re-confirm on the Department of Consumer Affairs
+  website. This table is by value only and is not split by Commission.
+
+slabs:
+  - sl_no: 1
+    max_inclusive: "500000"        # up to Rs 5 lakh
+    fee: "0"                       # Nil
+
+  - sl_no: 2
+    min_exclusive: "500000"        # above Rs 5 lakh
+    max_inclusive: "1000000"       # up to Rs 10 lakh
+    fee: "200"
+
+  - sl_no: 3
+    min_exclusive: "1000000"
+    max_inclusive: "2000000"       # up to Rs 20 lakh
+    fee: "400"
+
+  - sl_no: 4
+    min_exclusive: "2000000"
+    max_inclusive: "5000000"       # up to Rs 50 lakh
+    fee: "1000"
+
+  - sl_no: 5
+    min_exclusive: "5000000"
+    max_inclusive: "10000000"      # up to Rs 1 crore
+    fee: "2000"
+
+  - sl_no: 6
+    min_exclusive: "10000000"
+    max_inclusive: "20000000"      # up to Rs 2 crore
+    fee: "2500"
+
+  - sl_no: 7
+    min_exclusive: "20000000"
+    max_inclusive: "40000000"      # up to Rs 4 crore
+    fee: "3000"
+
+  - sl_no: 8
+    min_exclusive: "40000000"
+    max_inclusive: "60000000"      # up to Rs 6 crore
+    fee: "4000"
+
+  - sl_no: 9
+    min_exclusive: "60000000"
+    max_inclusive: "80000000"      # up to Rs 8 crore
+    fee: "5000"
+
+  - sl_no: 10
+    min_exclusive: "80000000"
+    max_inclusive: "100000000"     # up to Rs 10 crore
+    fee: "6000"
+
+  - sl_no: 11
+    min_exclusive: "100000000"     # above Rs 10 crore
+    fee: "7500"

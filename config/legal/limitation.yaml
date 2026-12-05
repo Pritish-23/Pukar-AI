@@ -1,0 +1,24 @@
+# Limitation period for filing a consumer complaint.
+# Read by src/pukar/rules/limitation.py via config_loader.py.
+
+version: "1.0.0"
+source_url: "https://livelaw.in/pdf_upload/ansal-housing-ltd-548838.pdf"
+verified_on: 2026-11-28
+
+rule_name: "Consumer Protection Act, 2019, Section 69 (Limitation period)"
+basis: "Date on which the cause of action has arisen"
+
+# Years added to a start date to get the filing deadline.
+period_years: 2
+
+# Pointers attached to every limitation result.
+legal_basis:
+  - "Section 69(1), Consumer Protection Act, 2019: a complaint is not to be admitted unless filed within two years from the date on which the cause of action has arisen."
+  - "Section 69(2), Consumer Protection Act, 2019: a late complaint may be admitted if the Commission is satisfied there was sufficient cause for the delay and records its reasons. Whether delay is condoned is for the Commission to decide."
+
+verification_notes: >-
+  Section 69(1) wording checked on 2026-11-28 as quoted in an NCDRC order
+  (source_url) and in secondary explainers. This is NOT yet checked against
+  the official India Code text; Step 2.1 downloads the Act and Section 69 must
+  be re-verified then. The statute does not say which date the cause of action
+  arises on, which is why the limitation rule is three-valued.

@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pukar"
+dynamic = ["version"]
+description = "Voice-first consumer grievance drafter"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Pritish" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# Deliberately empty: dependencies live in optional groups so that a failed
+# install of one group (voice, rag, ...) never blocks the rules engine.
+# Install with e.g.:  pip install -e ".[core,dev]"
+dependencies = []
+
+[project.optional-dependencies]
+core = [
+    "pydantic>=2,<3",
+    "pyyaml",
+    "python-dateutil",
+    "jinja2",
+    "python-dotenv",
+    "structlog",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "pre-commit",
+    "types-PyYAML",
+    "types-python-dateutil",
+]
+rag = [
+    "chromadb",
+    "sentence-transformers",
+    "langgraph",
+    "langchain-core",
+]
+serve = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+]
+pdf = [
+    "reportlab",
+]
+eval = [
+    "scikit-learn",
+    "rapidfuzz",
+    "jiwer",
+    "pandas",
+    "matplotlib",
+]
+# "voice" group is added in Phase 8 after checking current Pipecat/Sarvam docs.
+# Training deps live in training/requirements-train.txt (Kaggle only).
+
+[project.urls]
+Homepage = "https://github.com/Pritish-23/Pukar-AI"
+
+[tool.setuptools.dynamic]
+version = { attr = "pukar.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+# -------------------------------------------------------------- coverage
+[tool.coverage.run]
+source = ["src/pukar"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+# ------------------------------------------------------------------ ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+# ------------------------------------------------------------------ mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
