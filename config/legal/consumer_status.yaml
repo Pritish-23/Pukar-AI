@@ -1,0 +1,23 @@
+# Legal pointers for the consumer-status rule.
+# Read by src/pukar/rules/consumer_status.py via config_loader.py.
+
+version: "1.0.0"
+source_url: "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+verified_on: 2026-11-28
+
+rule_name: "Consumer Protection Act, 2019, Section 2(7) (definition of 'consumer')"
+basis: "Purpose for which the goods or service were obtained"
+
+legal_basis:
+  - "Section 2(7), Consumer Protection Act, 2019: a 'consumer' is a person who buys goods or hires or avails services for consideration; the definition does not include a person who obtains goods for resale or for any commercial purpose."
+  - "Explanation (a) to Section 2(7): 'commercial purpose' does not include use by a person of goods bought and used by him exclusively for the purpose of earning his livelihood by means of self-employment. Whether a given purchase falls inside or outside the definition depends on the facts and is for the Commission to decide."
+
+verification_notes: >-
+  Checked on 2026-11-28 against the Supreme Court's quotation of Section 2(7)
+  and a statute-text page; the official India Code PDF (source_url) was located
+  but not read end to end. Re-verify against the Act text in Step 2.1. The
+  wording found for the livelihood explanation mentions goods; how the 2019 text
+  treats services in that explanation was not confirmed and must be checked in
+  Phase 2. Courts have looked at the dominant purpose of the transaction, so
+  the rule never decides eligibility; it returns NEEDS_REVIEW for commercial or
+  unclear purposes.

@@ -27,6 +27,7 @@ LEGAL_SUBDIR: Final = "legal"
 JURISDICTION_FILE: Final = "jurisdiction.yaml"
 FEES_FILE: Final = "fees.yaml"
 LIMITATION_FILE: Final = "limitation.yaml"
+CONSUMER_STATUS_FILE: Final = "consumer_status.yaml"
 
 # A legal config older than this (relative to the injected ``as_of`` date) is
 # treated as stale. Project decision; adjust in docs/DECISIONS.md if changed.
@@ -64,6 +65,19 @@ class LegalMetadata(LegalConfigModel):
     def _source_url_is_https(cls, value: str) -> str:
         if not value.startswith("https://"):
             raise ValueError("source_url must start with https://")
+        return value
+
+
+class StatutoryPointerConfig(LegalMetadata):
+    """Legal metadata plus the statutory pointers attached to a rule's results."""
+
+    legal_basis: tuple[str, ...] = Field(min_length=1)
+
+    @field_validator("legal_basis")
+    @classmethod
+    def _legal_basis_not_blank(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        if any(not item.strip() for item in value):
+            raise ValueError("legal_basis entries must not be blank")
         return value
 
 
@@ -162,18 +176,14 @@ class FeesConfig(LegalMetadata):
         return self
 
 
-class LimitationConfig(LegalMetadata):
+class LimitationConfig(StatutoryPointerConfig):
     """Contents of ``config/legal/limitation.yaml``."""
 
     period_years: int = Field(ge=1)
-    legal_basis: tuple[str, ...] = Field(min_length=1)
 
-    @field_validator("legal_basis")
-    @classmethod
-    def _legal_basis_not_blank(cls, value: tuple[str, ...]) -> tuple[str, ...]:
-        if any(not item.strip() for item in value):
-            raise ValueError("legal_basis entries must not be blank")
-        return value
+
+class ConsumerStatusConfig(StatutoryPointerConfig):
+    """Contents of ``config/legal/consumer_status.yaml`` (pointers only)."""
 
 
 def check_freshness(
@@ -272,3 +282,19 @@ def load_limitation(
     Pass ``as_of`` to also enforce freshness.
     """
     return _load_legal_file(LimitationConfig, LIMITATION_FILE, config_dir, as_of, max_age_days)
+
+
+def load_consumer_status(
+    config_dir: Path | None = None,
+    *,
+    as_of: date | None = None,
+    max_age_days: int = DEFAULT_MAX_AGE_DAYS,
+) -> ConsumerStatusConfig:
+    """Load and validate ``consumer_status.yaml`` (Section 2(7) legal pointers).
+
+    ``config_dir`` is the ``config`` folder that contains ``legal/``.
+    Pass ``as_of`` to also enforce freshness.
+    """
+    return _load_legal_file(
+        ConsumerStatusConfig, CONSUMER_STATUS_FILE, config_dir, as_of, max_age_days
+    )
