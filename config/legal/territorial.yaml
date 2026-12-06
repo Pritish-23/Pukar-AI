@@ -1,0 +1,40 @@
+# Territorial jurisdiction of the District Commission (candidate places).
+# Read by src/pukar/rules/territorial.py via config_loader.py.
+
+version: "1.0.0"
+source_url: "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+verified_on: 2026-11-28
+
+rule_name: "Consumer Protection Act, 2019, Section 34(2) (territorial jurisdiction of the District Commission)"
+basis: "Places connected to the opposite parties, to where the cause of action arose, and to the complainant"
+
+legal_basis:
+  - "Section 34(2), Consumer Protection Act, 2019: a complaint is to be instituted in a District Commission within whose local limits one of the listed connections exists. This check covers the District Commission only."
+  - "More than one District Commission can qualify. The list below is of candidates, not a decision on where you must file; whether a particular connection applies on the facts is for a professional or the Commission to say."
+
+criteria:
+  - code: ALL_OPPOSITE_PARTIES
+    clause: "Section 34(2)(a)"
+    text: "The opposite party, or each of the opposite parties where there is more than one, at the time the complaint is instituted, ordinarily resides or carries on business or has a branch office or personally works for gain in the district."
+
+  - code: ANY_OPPOSITE_PARTY_WITH_PERMISSION
+    clause: "Section 34(2)(b)"
+    text: "Any one of the opposite parties, where there is more than one, at the time the complaint is instituted, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain in the district, provided the District Commission gives permission."
+
+  - code: CAUSE_OF_ACTION
+    clause: "Section 34(2)(c)"
+    text: "The cause of action, wholly or in part, arises in the district."
+
+  - code: COMPLAINANT
+    clause: "Section 34(2)(d)"
+    text: "The complainant resides or personally works for gain in the district."
+
+verification_notes: >-
+  Section 34(2) checked on 2026-11-28 against a Delhi State Commission FAQ
+  (clauses a and b), a statute-text page (clauses c and d) and a legal-database
+  copy. The criteria text above is a close paraphrase, not a quotation. It has
+  NOT yet been read in the India Code PDF (source_url); re-verify in Step 2.1.
+  Territorial rules for State and National Commissions (reported as
+  Sections 47(4) and 58(2) in a secondary source) were not checked and are not
+  encoded. Court decisions on "carries on business", "branch office" and "cause
+  of action" are not applied; the rule only lists candidates.

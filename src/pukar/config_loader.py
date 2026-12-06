@@ -13,6 +13,7 @@ import os
 from collections.abc import Sequence
 from datetime import date
 from decimal import Decimal
+from enum import StrEnum
 from pathlib import Path
 from typing import Final, Self, TypeVar
 
@@ -28,12 +29,28 @@ JURISDICTION_FILE: Final = "jurisdiction.yaml"
 FEES_FILE: Final = "fees.yaml"
 LIMITATION_FILE: Final = "limitation.yaml"
 CONSUMER_STATUS_FILE: Final = "consumer_status.yaml"
+TERRITORIAL_FILE: Final = "territorial.yaml"
 
 # A legal config older than this (relative to the injected ``as_of`` date) is
 # treated as stale. Project decision; adjust in docs/DECISIONS.md if changed.
 DEFAULT_MAX_AGE_DAYS: Final = 365
 
 EXPECTED_TIER_ORDER: Final = (Tier.DISTRICT, Tier.STATE, Tier.NATIONAL)
+
+
+class CriterionCode(StrEnum):
+    """The four ways a District Commission can have territorial jurisdiction.
+
+    Order matches Section 34(2)(a) to (d) of the Consumer Protection Act, 2019.
+    """
+
+    ALL_OPPOSITE_PARTIES = "ALL_OPPOSITE_PARTIES"
+    ANY_OPPOSITE_PARTY_WITH_PERMISSION = "ANY_OPPOSITE_PARTY_WITH_PERMISSION"
+    CAUSE_OF_ACTION = "CAUSE_OF_ACTION"
+    COMPLAINANT = "COMPLAINANT"
+
+
+EXPECTED_CRITERION_ORDER: Final = tuple(CriterionCode)
 
 
 class LegalConfigError(Exception):
@@ -186,6 +203,36 @@ class ConsumerStatusConfig(StatutoryPointerConfig):
     """Contents of ``config/legal/consumer_status.yaml`` (pointers only)."""
 
 
+class TerritorialCriterion(LegalConfigModel):
+    """One statutory connection that can give a District Commission jurisdiction."""
+
+    code: CriterionCode
+    clause: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+
+
+class TerritorialConfig(StatutoryPointerConfig):
+    """Contents of ``config/legal/territorial.yaml`` (Section 34(2) criteria)."""
+
+    criteria: tuple[TerritorialCriterion, ...]
+
+    @model_validator(mode="after")
+    def _criteria_are_complete(self) -> Self:
+        if tuple(item.code for item in self.criteria) != EXPECTED_CRITERION_ORDER:
+            expected = ", ".join(code.value for code in EXPECTED_CRITERION_ORDER)
+            raise ValueError(
+                f"criteria must be exactly these codes, once each, in order: {expected}"
+            )
+        return self
+
+    def criterion(self, code: CriterionCode) -> TerritorialCriterion:
+        """Return the criterion with the given code."""
+        for item in self.criteria:
+            if item.code is code:
+                return item
+        raise LegalConfigError(f"territorial config has no criterion {code.value}")
+
+
 def check_freshness(
     config: LegalMetadata,
     *,
@@ -298,3 +345,17 @@ def load_consumer_status(
     return _load_legal_file(
         ConsumerStatusConfig, CONSUMER_STATUS_FILE, config_dir, as_of, max_age_days
     )
+
+
+def load_territorial(
+    config_dir: Path | None = None,
+    *,
+    as_of: date | None = None,
+    max_age_days: int = DEFAULT_MAX_AGE_DAYS,
+) -> TerritorialConfig:
+    """Load and validate ``territorial.yaml`` (Section 34(2) criteria).
+
+    ``config_dir`` is the ``config`` folder that contains ``legal/``.
+    Pass ``as_of`` to also enforce freshness.
+    """
+    return _load_legal_file(TerritorialConfig, TERRITORIAL_FILE, config_dir, as_of, max_age_days)

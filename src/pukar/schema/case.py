@@ -10,6 +10,11 @@ Rules:
   * Dates are ``datetime.date``.
   * Nothing in this module reads the clock; ``reference_date`` and
     ``created_at`` must be supplied by the caller.
+
+Deviation from Appendix A (approved as a small, backward-compatible addition):
+``Purchase`` has optional ``district`` and ``state`` (where the purchase took
+place), because the territorial-jurisdiction rule needs a place for the
+"cause of action arose" criterion.
 """
 
 from collections.abc import Mapping
@@ -199,6 +204,11 @@ class Purchase(PukarModel):
     invoice_no: TStr = Field(default_factory=TStr)
     consideration_paid: TMoney = Field(default_factory=TMoney)
     seller: TStr = Field(default_factory=TStr)
+    # Where the purchase or booking took place. Used only as a *candidate* place
+    # where the cause of action may have arisen in part; whether it did is a
+    # legal question for a professional.
+    district: TStr = Field(default_factory=TStr)
+    state: TStr = Field(default_factory=TStr)
 
 
 class Warranty(PukarModel):
