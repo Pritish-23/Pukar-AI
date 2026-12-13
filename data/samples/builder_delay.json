@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "case_id": "sample-builder-delay",
+    "language": "hinglish",
+    "reference_date": "2026-11-21",
+    "created_at": "2026-11-21T10:00:00"
+  },
+  "complainant": {
+    "name": "Meera Sample",
+    "address": "Flat 3, Example Residency, Kothrud",
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "opposite_parties": [
+    {
+      "name": "Sample Developers (fictional builder)",
+      "role": "builder",
+      "address": "Office 4, Example Chambers, Baner",
+      "district": "Pune",
+      "state": "Maharashtra"
+    }
+  ],
+  "product_or_service": {
+    "category": "residential flat",
+    "description": "Under-construction flat booked with a builder",
+    "serial_or_booking_ref": "SAMPLE-BOOK-303"
+  },
+  "purchase": {
+    "date": "2025-02-10",
+    "mode": "booking agreement",
+    "invoice_no": "SAMPLE-RCPT-003",
+    "consideration_paid": "8500000",
+    "seller": "Sample Developers (fictional builder)",
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  "warranty": {
+    "months": 0
+  },
+  "defect_or_deficiency": {
+    "description": "Possession was not given by the promised date",
+    "defect_type": "DELAY",
+    "first_noticed_date": "2026-04-01",
+    "ongoing": true
+  },
+  "prior_complaints": [
+    {
+      "date": "2026-05-15",
+      "channel": "letter",
+      "complaint_id": "SAMPLE-CMP-303",
+      "response_summary": "New possession date promised",
+      "response_date": "2026-06-01"
+    }
+  ],
+  "refusal_or_inaction": {
+    "date": "2026-10-01",
+    "description": "Builder has not given possession or a refund"
+  },
+  "relief_sought": [
+    {
+      "type": "REFUND",
+      "amount": "8500000"
+    },
+    {
+      "type": "COMPENSATION",
+      "amount": "500000"
+    }
+  ],
+  "context": {
+    "purpose": "PERSONAL",
+    "bought_for_resale": false,
+    "used_for_livelihood": false,
+    "other_proceedings": false,
+    "documents_available": ["invoice", "complaint_records"]
+  }
+}

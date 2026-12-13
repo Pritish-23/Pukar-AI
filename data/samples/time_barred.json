@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "case_id": "sample-time-barred",
+    "language": "en",
+    "reference_date": "2026-11-21",
+    "created_at": "2026-11-21T10:00:00"
+  },
+  "complainant": {
+    "name": "Neha Sample",
+    "address": "Flat 5, Example Gardens, Borivali West",
+    "district": "Mumbai Suburban",
+    "state": "Maharashtra"
+  },
+  "opposite_parties": [
+    {
+      "name": "Sample Mobiles (fictional store)",
+      "role": "seller",
+      "address": "Shop 6, Example Plaza, Borivali West",
+      "district": "Mumbai Suburban",
+      "state": "Maharashtra"
+    }
+  ],
+  "product_or_service": {
+    "category": "electronics",
+    "description": "Mobile phone",
+    "model": "SM-5"
+  },
+  "purchase": {
+    "date": "2023-02-05",
+    "mode": "in store",
+    "invoice_no": "SAMPLE-INV-005",
+    "consideration_paid": "15999",
+    "seller": "Sample Mobiles (fictional store)",
+    "district": "Mumbai Suburban",
+    "state": "Maharashtra"
+  },
+  "warranty": {
+    "months": 12,
+    "terms_available": true
+  },
+  "defect_or_deficiency": {
+    "description": "The phone stopped charging",
+    "defect_type": "DEFECTIVE_GOODS",
+    "first_noticed_date": "2024-03-01",
+    "ongoing": false
+  },
+  "prior_complaints": [
+    {
+      "date": "2024-03-05",
+      "channel": "in person",
+      "complaint_id": "SAMPLE-CMP-505",
+      "response_summary": "Told the warranty had ended"
+    }
+  ],
+  "refusal_or_inaction": {
+    "date": "2024-03-20",
+    "description": "Store refused to repair the phone free of charge"
+  },
+  "relief_sought": [
+    {
+      "type": "REPAIR"
+    }
+  ],
+  "context": {
+    "purpose": "PERSONAL",
+    "bought_for_resale": false,
+    "used_for_livelihood": false,
+    "other_proceedings": false,
+    "documents_available": ["invoice", "warranty_card", "complaint_records"]
+  }
+}

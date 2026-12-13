@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "case_id": "sample-ac-defect",
+    "language": "hinglish",
+    "reference_date": "2026-11-21",
+    "created_at": "2026-11-21T10:00:00"
+  },
+  "complainant": {
+    "name": "Asha Sample",
+    "address": "Flat 1, Example Apartments, Mira Road East",
+    "district": "Thane",
+    "state": "Maharashtra"
+  },
+  "opposite_parties": [
+    {
+      "name": "Sample Electronics Store",
+      "role": "seller",
+      "address": "Shop 2, Example Market, Mira Road East",
+      "district": "Thane",
+      "state": "Maharashtra"
+    }
+  ],
+  "product_or_service": {
+    "category": "appliance",
+    "description": "1.5 ton split air conditioner",
+    "brand": "CoolBreeze (fictional)",
+    "model": "CB-18X"
+  },
+  "purchase": {
+    "date": "2026-10-05",
+    "mode": "in store",
+    "invoice_no": "SAMPLE-INV-001",
+    "consideration_paid": "42000",
+    "seller": "Sample Electronics Store",
+    "district": "Thane",
+    "state": "Maharashtra"
+  },
+  "warranty": {
+    "months": 12,
+    "terms_available": true
+  },
+  "defect_or_deficiency": {
+    "description": "The air conditioner does not cool",
+    "defect_type": "DEFECTIVE_GOODS",
+    "first_noticed_date": "2026-10-20",
+    "ongoing": true
+  },
+  "prior_complaints": [
+    {
+      "date": "2026-10-27",
+      "channel": "phone",
+      "complaint_id": "SAMPLE-CMP-101",
+      "response_summary": "Replacement was not arranged"
+    }
+  ],
+  "refusal_or_inaction": {
+    "date": "2026-11-20",
+    "description": "No replacement more than three weeks after the complaint"
+  },
+  "relief_sought": [
+    {
+      "type": "REPLACEMENT"
+    }
+  ],
+  "context": {
+    "purpose": "PERSONAL",
+    "bought_for_resale": false,
+    "used_for_livelihood": false,
+    "other_proceedings": false,
+    "documents_available": ["invoice", "complaint_records"]
+  }
+}

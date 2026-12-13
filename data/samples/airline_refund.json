@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "case_id": "sample-airline-refund",
+    "language": "en",
+    "reference_date": "2026-11-21",
+    "created_at": "2026-11-21T10:00:00"
+  },
+  "complainant": {
+    "name": "Ravi Sample",
+    "address": "Flat 2, Example Towers, Andheri East",
+    "district": "Mumbai Suburban",
+    "state": "Maharashtra"
+  },
+  "opposite_parties": [
+    {
+      "name": "SampleAir (fictional airline)",
+      "role": "airline",
+      "address": "Example Business Park",
+      "district": "Gurugram",
+      "state": "Haryana"
+    }
+  ],
+  "product_or_service": {
+    "category": "airline ticket",
+    "description": "Domestic flight ticket, flight cancelled by the airline",
+    "serial_or_booking_ref": "SAMPLE-PNR-01"
+  },
+  "purchase": {
+    "date": "2026-08-10",
+    "mode": "online",
+    "invoice_no": "SAMPLE-INV-002",
+    "consideration_paid": "18500",
+    "seller": "SampleAir (fictional airline)",
+    "district": "Mumbai Suburban",
+    "state": "Maharashtra"
+  },
+  "warranty": {
+    "months": 0
+  },
+  "defect_or_deficiency": {
+    "description": "Flight cancelled and the fare has not been refunded",
+    "defect_type": "REFUND_NOT_PAID",
+    "first_noticed_date": "2026-09-02",
+    "ongoing": true
+  },
+  "prior_complaints": [
+    {
+      "date": "2026-09-05",
+      "channel": "email",
+      "complaint_id": "SAMPLE-CMP-202",
+      "response_summary": "Refund said to be under process",
+      "response_date": "2026-09-08"
+    }
+  ],
+  "refusal_or_inaction": {
+    "date": "2026-10-30",
+    "description": "Refund still not received"
+  },
+  "relief_sought": [
+    {
+      "type": "REFUND",
+      "amount": "18500"
+    },
+    {
+      "type": "COMPENSATION",
+      "amount": "5000"
+    }
+  ],
+  "context": {
+    "purpose": "PERSONAL",
+    "bought_for_resale": false,
+    "used_for_livelihood": false,
+    "other_proceedings": false,
+    "documents_available": ["invoice", "complaint_records"]
+  }
+}

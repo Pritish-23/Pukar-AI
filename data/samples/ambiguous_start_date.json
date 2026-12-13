@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "case_id": "sample-ambiguous-start-date",
+    "language": "hinglish",
+    "reference_date": "2026-11-21",
+    "created_at": "2026-11-21T10:00:00"
+  },
+  "complainant": {
+    "name": "Imran Sample",
+    "address": "Flat 4, Example Heights, Vashi",
+    "district": "Thane",
+    "state": "Maharashtra"
+  },
+  "opposite_parties": [
+    {
+      "name": "Sample Appliances (fictional maker)",
+      "role": "manufacturer",
+      "address": "Plot 5, Example Industrial Area",
+      "district": "Thane",
+      "state": "Maharashtra"
+    }
+  ],
+  "product_or_service": {
+    "category": "appliance",
+    "description": "Front-load washing machine",
+    "model": "SA-700"
+  },
+  "purchase": {
+    "date": "2024-01-01",
+    "mode": "in store",
+    "invoice_no": "SAMPLE-INV-004",
+    "consideration_paid": "28000",
+    "seller": "Sample Appliances (fictional maker)",
+    "district": "Thane",
+    "state": "Maharashtra"
+  },
+  "warranty": {
+    "months": 24,
+    "terms_available": true
+  },
+  "defect_or_deficiency": {
+    "description": "The drum stops in the middle of a wash",
+    "defect_type": "DEFECTIVE_GOODS",
+    "first_noticed_date": "2024-01-10",
+    "ongoing": true
+  },
+  "prior_complaints": [
+    {
+      "date": "2024-01-15",
+      "channel": "phone",
+      "complaint_id": "SAMPLE-CMP-404",
+      "response_summary": "Technician visited several times"
+    }
+  ],
+  "refusal_or_inaction": {
+    "date": "2026-10-27",
+    "description": "Company refused to replace the machine"
+  },
+  "relief_sought": [
+    {
+      "type": "REPLACEMENT"
+    }
+  ],
+  "context": {
+    "purpose": "PERSONAL",
+    "bought_for_resale": false,
+    "used_for_livelihood": false,
+    "other_proceedings": false,
+    "documents_available": ["invoice", "warranty_card", "complaint_records"]
+  }
+}
