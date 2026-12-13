@@ -22,25 +22,24 @@ it was verified, and which config file and version encode it.
 ## Status values
 
 - **Pending:** not yet checked against an official source. Nothing is encoded.
+- **Provisional:** encoded, but checked only against secondary or partial
+  sources. Must be re-checked against the official text.
 - **Verified:** checked against the cited official source on the date shown.
 - **Superseded:** replaced by a newer entry (kept for history).
 
 ## Register
 
-The "Plan says" column repeats what the build plan states. It is a pointer to
-check, **not a verified fact**.
-
-| Topic | Plan says (unverified) | Official source (URL) | Verified on | Config file and version | Status |
+| Topic | What is encoded or claimed | Source (URL) | Checked on | Config file and version | Status |
 |---|---|---|---|---|---|
-| Pecuniary jurisdiction thresholds | District up to Rs. 50 lakh; State above that up to Rs. 2 crore; National above Rs. 2 crore; tier decided by consideration paid | to be filled | to be filled | `config/legal/jurisdiction.yaml` (Step 1.3) | Pending |
-| Limitation period | Two years from the date the cause of action arose; late complaints may be admitted if sufficient cause for delay is shown | to be filled | to be filled | encoded in rule code with config constant (Step 1.7) | Pending |
-| Complaint fee slabs | Slabs by consideration paid, from the 2020 Consumer Disputes Redressal Commissions rules; must be fetched from the official table, not typed from memory | to be filled | to be filled | `config/legal/fees.yaml` (Step 1.4) | Pending |
-| Territorial jurisdiction criteria | Where the opposite party resides, carries on business or has a branch; where the cause of action arose in whole or part; where the complainant resides or personally works for gain | to be filled | to be filled | rule code with config references (Step 1.10) | Pending |
-| Consumer definition (resale and commercial purpose) | Goods bought for resale or commercial purpose are generally outside "consumer"; nuance for self-employed livelihood use | to be filled | to be filled | rule code (Step 1.9) | Pending |
-| Legal notice not mandatory | A notice is customary but not a precondition to filing | to be filled | to be filled | filing guide template (Step 7.8) | Pending |
+| Pecuniary jurisdiction thresholds | District up to Rs. 50 lakh; State above that up to Rs. 2 crore; National above Rs. 2 crore; tier decided by consideration paid (2021 Rules). Checked via a saved copy of the PIB release; re-check for later amendments | https://www.pib.gov.in/PressReleasePage.aspx?PRID=1786342 | 2026-11-28 | `config/legal/jurisdiction.yaml` 1.0.0 | Verified |
+| Complaint fee slabs | 11 slabs by consideration paid, G.S.R. 606(E) of 17 August 2023; re-check for later amendments | https://egazette.gov.in/WriteReadData/2023/248158.pdf | 2026-11-28 | `config/legal/fees.yaml` 1.0.0 | Verified |
+| Limitation period | Section 69: two years from the cause of action; late complaints may be admitted if sufficient cause is shown. Wording taken from an NCDRC order copy on a news site and secondary explainers | https://livelaw.in/pdf_upload/ansal-housing-ltd-548838.pdf | 2026-11-28 | `config/legal/limitation.yaml` 1.0.0 | Provisional |
+| Consumer definition | Section 2(7) and its livelihood explanation. Official PDF located but not read end to end; treatment of services in the explanation not confirmed | https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf | 2026-11-28 | `config/legal/consumer_status.yaml` 1.0.0 | Provisional |
+| Territorial jurisdiction criteria | Section 34(2)(a) to (d), District Commission only; close paraphrase checked against secondary copies | https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf | 2026-11-28 | `config/legal/territorial.yaml` 1.0.0 | Provisional |
+| National Consumer Helpline details | 1915 and 1800-11-4000 (8 AM to 8 PM); WhatsApp and SMS 8800001915 | https://consumerhelpline.gov.in/public/about | 2026-12-13 | `config/templates/actions.yaml` 1.0.0 | Verified |
+| Legal notice not mandatory | A notice is customary but not a precondition to filing. Stated in the action text, so it needs checking before release | to be filled | to be filled | `config/templates/actions.yaml`, filing guide (Step 7.8) | Pending |
 | Consumer Protection Act, 2019 section text | Full Act text parsed into sections for the closed citation index | to be filled | to be filled | `config/legal/cpa2019_sections.json` (Step 2.2) | Pending |
 | e-Jagriti filing flow | e-Jagriti replaced e-Daakhil in 2025; filing steps must be re-checked on the official portal and PIB pages | to be filled | to be filled | `config/templates/filing_guide.j2` (Step 7.8) | Pending |
-| National Consumer Helpline details | Number and channels must be verified on the official site before use | to be filled | to be filled | `config/templates/actions.yaml` (Step 1.14) | Pending |
 | Notice response deadline (for example 15 days) | A config value, not model output | not a legal fact; set by the project | n/a | to be set in config (Step 7.5) | Pending |
 
 ## Change history
@@ -48,3 +47,4 @@ check, **not a verified fact**.
 | Date | Change |
 |---|---|
 | 2026-11-25 | Register created in Phase 0. No legal constants verified or encoded yet. |
+| 2026-12-13 | Added rows for the encoded legal configs from their recorded verification notes. Added the Provisional status and the National Consumer Helpline details. |

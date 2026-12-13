@@ -1,0 +1,163 @@
+# "What you can do now" text for every rule result, keyed by STATUS/REASON_CODE.
+# Lines starting "Ask a professional:" are questions to take to a lawyer or a
+# consumer-rights volunteer. Never add outcome predictions or a legal theory.
+version: "1.0.0"
+verified_on: 2026-12-13
+# Source for the National Consumer Helpline numbers and hours below.
+source_url: "https://consumerhelpline.gov.in/public/about"
+
+# Lines reused in several places (YAML anchors).
+shared:
+  - &helpline >-
+    Free option: register a grievance with the National Consumer Helpline by calling
+    1915 or 1800-11-4000 (8 AM to 8 PM), or by WhatsApp or SMS on 8800001915.
+  - &officer >-
+    Free option: write to the company's grievance officer and keep a copy of what you
+    sent and any reply.
+  - &evidence >-
+    Keep your invoice, warranty card, complaint numbers, messages, photos and payment
+    proof together.
+  - &timeline "Write down each event with its date: purchase, problem, complaints and replies."
+  - &notsure >-
+    Do not assume that calling a helpline or writing to the company pauses the time
+    limit for filing.
+
+actions:
+  OK/COMPLETE:
+    - Check every detail against your papers before using the draft.
+    - *evidence
+  NEEDS_REVIEW/MISSING_MANDATORY_FIELDS:
+    - Give the missing or unclear details listed above. Check them against your papers.
+    - *evidence
+    - "Ask a professional: If I cannot find one of these details, what else can I use instead?"
+  NEEDS_REVIEW/DOCUMENTS_NOT_ASKED:
+    - Tell us which of the listed documents you have.
+    - *evidence
+    - "Ask a professional: Which of my documents matter most, and what else should I collect?"
+  FLAGGED/MISSING_DOCUMENTS:
+    - Ask the seller, the company or your bank for a duplicate or a record of anything missing.
+    - *evidence
+    - "Ask a professional: What can stand in for a document I no longer have?"
+
+  OK/CONSISTENT:
+    - Still check each date and amount against your papers.
+  FLAGGED/INCONSISTENCIES_FOUND:
+    - Compare the dates and amounts listed above with your invoice and messages, and correct them.
+    - *timeline
+    - "Ask a professional: If these details are correct as stated, how should I explain them?"
+
+  WITHIN/WITHIN_PERIOD:
+    - Do not wait until the last date; collect your papers and prepare the filing now.
+    - You can send a written notice to the company. It is customary but not required before filing.
+    - *helpline
+    - *notsure
+  LIKELY_BARRED/PERIOD_EXPIRED:
+    - Check the dates above, and tell us about any later refusal, reply or repeat of the problem.
+    - *evidence
+    - *helpline
+    - >-
+      Ask a professional: From which date does the period count in my case?
+    - >-
+      Ask a professional: The Act lets a Commission admit a late complaint if sufficient
+      cause for the delay is shown. Is there anything in my case to put forward?
+  NEEDS_REVIEW/AMBIGUOUS_START_DATE:
+    - Do not delay while this is unclear; prepare your papers now.
+    - *timeline
+    - *helpline
+    - *notsure
+    - >-
+      Ask a professional: Does the period count from the purchase, the first problem or
+      the company's refusal in my case?
+  NEEDS_REVIEW/MISSING_PURCHASE_DATE:
+    - Find the purchase date on your invoice, order history or bank statement.
+    - *timeline
+    - "Ask a professional: If I cannot prove the purchase date, what else can show it?"
+  NEEDS_REVIEW/MISSING_LATER_EVENT:
+    - Tell us about any later complaint, refusal or reply, or whether the problem is still there.
+    - *timeline
+    - *notsure
+    - "Ask a professional: Does anything that happened later change when the period counts from?"
+  NEEDS_REVIEW/CONTINUING_DEFECT:
+    - Record the dates on which the problem continued or came back, with photos or messages.
+    - *timeline
+    - *notsure
+    - "Ask a professional: Does a continuing problem affect the time limit in my case?"
+
+  OK/PERSONAL_PURPOSE:
+    - Keep anything that shows the purchase was for your own or your family's use.
+  NEEDS_REVIEW/COMMERCIAL_PURPOSE:
+    - Write down how the product or service is actually used, and by whom.
+    - *helpline
+    - "Ask a professional: Am I a consumer under the Act, given how I use this purchase?"
+  NEEDS_REVIEW/COMMERCIAL_WITH_LIVELIHOOD_CLAIM:
+    - Write down who uses it, for what work, and whether it is your only source of earning.
+    - *evidence
+    - "Ask a professional: Is my use exclusively for earning my livelihood by self-employment?"
+  NEEDS_REVIEW/LIVELIHOOD_USE:
+    - Gather anything that shows you use it yourself to earn your living.
+    - *evidence
+    - "Ask a professional: Does the self-employment explanation in the Act apply to me?"
+  NEEDS_REVIEW/CONFLICTING_PURPOSE_ANSWERS:
+    - Tell us again how the purchase is used, so the two answers match.
+    - "Ask a professional: My use is mixed. How does that affect whether I am a consumer?"
+  NEEDS_REVIEW/PURPOSE_UNCLEAR:
+    - Tell us whether you bought it for personal use, for resale or business, or for your work.
+    - "Ask a professional: Does the way I use this purchase affect whether I am a consumer?"
+
+  OK/TIER_DISTRICT:
+    - Plan to file with a District Commission, and confirm the level shown when you file.
+  OK/TIER_STATE:
+    - Plan to file with the State Commission, and get professional help with the filing.
+  OK/TIER_NATIONAL:
+    - Plan to file with the National Commission, and get professional help with the filing.
+  # Used by both the Commission level and the fee checks.
+  NEEDS_REVIEW/MISSING_CONSIDERATION_PAID:
+    - Find the total amount you paid on your invoice, receipt or bank statement.
+    - "Ask a professional: I paid in parts or with an exchange. Which amount counts?"
+
+  OK/CANDIDATES_FOUND:
+    - Look at the listed districts and see which is practical for you to attend.
+    - "Ask a professional: Which of these Commissions suits my case, and do I need permission?"
+  NEEDS_REVIEW/MISSING_LOCATION_DETAILS:
+    - Give the district and state where you live or work, bought it, or where the seller is.
+    - "Ask a professional: Where can I file if I bought this online or from another state?"
+
+  OK/FEE_PAYABLE:
+    - Confirm the fee amount on the e-Jagriti portal when you file.
+  OK/NO_FEE:
+    - Confirm on the e-Jagriti portal that no fee is asked when you file.
+
+  OK/DEFECT_WITHIN_WARRANTY:
+    - Raise a warranty claim in writing and note the complaint number.
+    - *officer
+  FLAGGED/DEFECT_OUTSIDE_WARRANTY:
+    - Check the warranty terms for longer cover on particular parts, or an extended warranty.
+    - *officer
+    - "Ask a professional: Do I have any remedy although the warranty period had ended?"
+  OK/NO_WARRANTY:
+    - Keep any advertisement, listing or message showing what was promised.
+    - *officer
+  NEEDS_REVIEW/MISSING_WARRANTY_MONTHS:
+    - Look for the warranty period on the warranty card, invoice or the maker's website.
+    - "Ask a professional: What applies if I have no written warranty terms?"
+  NEEDS_REVIEW/MISSING_WARRANTY_START:
+    - Find the purchase, delivery or installation date on your papers or order history.
+    - "Ask a professional: Which date starts the warranty here: purchase, delivery or installation?"
+  NEEDS_REVIEW/MISSING_DEFECT_DATE:
+    - Find your first message or call about the problem to fix the date you noticed it.
+    - "Ask a professional: How can I show when the problem first appeared?"
+  NEEDS_REVIEW/DEFECT_BEFORE_WARRANTY_START:
+    - Check the purchase, warranty start and problem dates against your papers.
+    - "Ask a professional: The problem appeared before the warranty began. How does that matter?"
+
+  OK/NO_OTHER_PROCEEDINGS:
+    - Tell us if you start any other case about this problem.
+  FLAGGED/OTHER_PROCEEDINGS_PENDING:
+    - Gather the papers of the pending case, including its number and latest order.
+    - "Ask a professional: Can I file a consumer complaint while that case is pending?"
+  NEEDS_REVIEW/PROCEEDINGS_NOT_ASKED:
+    - Tell us whether any case about this problem is already pending.
+    - "Ask a professional: Which kinds of pending proceedings would matter here?"
+  NEEDS_REVIEW/PROCEEDINGS_UNCLEAR:
+    - Check any papers or notices you have received, then confirm whether a case is pending.
+    - "Ask a professional: Do the papers I have count as a pending case?"
