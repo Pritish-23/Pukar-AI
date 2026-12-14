@@ -121,6 +121,10 @@ actions:
   NEEDS_REVIEW/MISSING_LOCATION_DETAILS:
     - Give the district and state where you live or work, bought it, or where the seller is.
     - "Ask a professional: Where can I file if I bought this online or from another state?"
+  NEEDS_REVIEW/HIGHER_TIER_NOT_COVERED:
+    - Do not rely on a list of districts; get professional help to choose where to file.
+    - *evidence
+    - "Ask a professional: Which State or National Commission location should I file in?"
 
   OK/FEE_PAYABLE:
     - Confirm the fee amount on the e-Jagriti portal when you file.

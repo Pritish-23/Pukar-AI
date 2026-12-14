@@ -13,7 +13,9 @@ connections exists (criteria and wording come from ``config/legal/territorial.ya
 The rule returns CANDIDATE districts, never a single verdict: more than one
 Commission can qualify, and whether a connection applies on the facts is a legal
 question. It covers the District Commission only; the State and National
-Commissions' territorial provisions are not encoded.
+Commissions' territorial provisions are not encoded. So when the amount paid puts
+the case above the District level, no districts are listed and the result asks
+for review.
 
 Only PROVIDED values are used. This module reads no files, never reads the clock
 and prints nothing.
@@ -22,22 +24,25 @@ and prints nothing.
 from dataclasses import dataclass, field
 from typing import Final, NamedTuple
 
-from pukar.config_loader import CriterionCode, TerritorialConfig
+from pukar.config_loader import CriterionCode, JurisdictionConfig, TerritorialConfig
 from pukar.rules.consumer_status import FOLLOW_UP_QUESTION_KEY
+from pukar.rules.jurisdiction import determine_tier
 from pukar.rules.types import EvidenceValue, RuleResult
 from pukar.schema.case import Case, Tracked
-from pukar.schema.common import FieldStatus, Status
+from pukar.schema.common import FieldStatus, Status, Tier
 
 RULE_NAME: Final = "territorial_jurisdiction"
 
 CANDIDATES_FOUND: Final = "CANDIDATES_FOUND"
 MISSING_LOCATION_DETAILS: Final = "MISSING_LOCATION_DETAILS"
+HIGHER_TIER_NOT_COVERED: Final = "HIGHER_TIER_NOT_COVERED"
 
 # Every STATUS/REASON_CODE this rule can return (used by the actions.yaml
 # coverage test in Step 1.14).
 TERRITORIAL_RESULT_KEYS: Final[tuple[str, ...]] = (
     f"{Status.OK.value}/{CANDIDATES_FOUND}",
     f"{Status.NEEDS_REVIEW.value}/{MISSING_LOCATION_DETAILS}",
+    f"{Status.NEEDS_REVIEW.value}/{HIGHER_TIER_NOT_COVERED}",
 )
 
 _CODE_ORDER: Final = tuple(CriterionCode)
@@ -117,21 +122,53 @@ def _party_label(index: int, total: int) -> str:
     return f"the district of opposite party {index}"
 
 
-def check_territorial_jurisdiction(case: Case, config: TerritorialConfig) -> RuleResult:
+def _higher_tier(case: Case, jurisdiction: JurisdictionConfig) -> Tier | None:
+    """Return the tier if the amount paid is known to be above District level."""
+    paid = case.purchase.consideration_paid
+    if paid.status is not FieldStatus.PROVIDED or paid.value is None:
+        return None
+    tier = determine_tier(paid.value, jurisdiction).tier
+    return None if tier is Tier.DISTRICT else tier
+
+
+def check_territorial_jurisdiction(
+    case: Case,
+    config: TerritorialConfig,
+    jurisdiction: JurisdictionConfig | None = None,
+) -> RuleResult:
     """List the districts whose District Commission could hear the complaint.
 
     Args:
         case: The structured case; uses the complainant's and opposite parties'
             district and state, and ``case.purchase.district`` / ``state``.
         config: Section 34(2) criteria and legal pointers from ``territorial.yaml``.
+        jurisdiction: Tier bands. When given and the amount paid is above the
+            District level, no districts are listed.
 
     Returns:
         ``OK`` / ``CANDIDATES_FOUND`` with the candidate districts in ``evidence``
         (``candidate_1``, ``candidate_1_criteria``, ``candidate_1_needs_permission``,
         ... and ``candidate_count``), or ``NEEDS_REVIEW`` /
-        ``MISSING_LOCATION_DETAILS`` when no place is known.
+        ``MISSING_LOCATION_DETAILS`` when no place is known, or ``NEEDS_REVIEW`` /
+        ``HIGHER_TIER_NOT_COVERED`` for a State or National level case.
         ``next_actions`` is left empty for the engine.
     """
+    tier = _higher_tier(case, jurisdiction) if jurisdiction is not None else None
+    if tier is not None:
+        name = tier.value.title()
+        return RuleResult(
+            rule=RULE_NAME,
+            status=Status.NEEDS_REVIEW,
+            reason_code=HIGHER_TIER_NOT_COVERED,
+            message=(
+                f"Based on the amount you paid, this case is for the {name} Commission. We "
+                "only check where a District Commission complaint can be filed, so we have "
+                f"not worked out which {name} Commission location applies to you."
+            ),
+            evidence={"tier": tier.value},
+            legal_basis=config.legal_basis[:1],
+        )
+
     candidates: list[_Candidate] = []
     missing: list[str] = []
 

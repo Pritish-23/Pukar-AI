@@ -119,7 +119,7 @@ def run_rules(
         check_limitation(case, config.limitation),
         check_consumer_status(case, config.consumer_status),
         check_pecuniary_jurisdiction(case, config.jurisdiction),
-        check_territorial_jurisdiction(case, config.territorial),
+        check_territorial_jurisdiction(case, config.territorial, config.jurisdiction),
         check_complaint_fee(case, config.fees),
         check_warranty(case),
         check_parallel_proceedings(case),
