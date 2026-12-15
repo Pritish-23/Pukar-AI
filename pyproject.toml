@@ -39,6 +39,10 @@ dev = [
     "types-PyYAML",
     "types-python-dateutil",
 ]
+# Building the legal corpus from the official Act PDF (Step 2.1).
+ingest = [
+    "pypdf",
+]
 rag = [
     "chromadb",
     "sentence-transformers",

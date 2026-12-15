@@ -1,10 +1,11 @@
-# Pinned versions for the "core" and "dev" dependency groups.
+# Pinned versions for the "core", "dev" and "ingest" dependency groups.
 # Generated from `pip freeze --exclude-editable` after a successful
 # `pip install -e ".[core,dev]"` and a passing pytest run
-# (Python 3.12.10, Windows 11).
+# (Python 3.12.10, Windows 11). pypdf was added after
+# `pip install -e ".[core,dev,ingest]"` and a successful parse of the Act PDF.
 #
 # Use as a constraints file (it pins versions but does not force installs):
-#   pip install -e ".[core,dev]" -c constraints.txt
+#   pip install -e ".[core,dev,ingest]" -c constraints.txt
 #
 # Groups rag, serve, pdf, eval and voice are NOT pinned yet. They are added
 # here after each one installs successfully.
@@ -33,6 +34,7 @@ pre_commit==4.7.0
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
+pypdf==7.3.1
 pytest==9.2.0
 pytest-cov==7.1.0
 python-dateutil==4.0.0
