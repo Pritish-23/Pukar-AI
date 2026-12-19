@@ -43,9 +43,14 @@ dev = [
 ingest = [
     "pypdf",
 ]
+# Vector index and multilingual embeddings for the legal corpus (Phase 2).
 rag = [
     "chromadb",
     "sentence-transformers",
+]
+# LangGraph pipeline (Phase 7). Kept apart from "rag" so a version problem here
+# can never block the vector index.
+graph = [
     "langgraph",
     "langchain-core",
 ]
