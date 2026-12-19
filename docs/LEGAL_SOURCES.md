@@ -33,9 +33,9 @@ it was verified, and which config file and version encode it.
 |---|---|---|---|---|---|
 | Pecuniary jurisdiction thresholds | District up to Rs. 50 lakh; State above that up to Rs. 2 crore; National above Rs. 2 crore; tier decided by consideration paid (2021 Rules). Checked via a saved copy of the PIB release; re-check for later amendments. The statutory basis is confirmed in the Act text (see the CPA 2019 row): the provisos to ss. 34(1), 47(1)(a)(i) and 58(1)(a)(i) allow the Central Government to prescribe other values | https://www.pib.gov.in/PressReleasePage.aspx?PRID=1786342 | 2026-11-28 | `config/legal/jurisdiction.yaml` 1.0.0 | Verified |
 | Complaint fee slabs | 11 slabs by consideration paid, G.S.R. 606(E) of 17 August 2023; re-check for later amendments. The Act itself leaves the fee to the rules (s. 35(2)) | https://egazette.gov.in/WriteReadData/2023/248158.pdf | 2026-11-28 | `config/legal/fees.yaml` 1.0.0 | Verified |
-| Limitation period | Section 69: two years from the cause of action; late complaints may be admitted if sufficient cause is shown and reasons are recorded. The official Act text was checked against this wording on 2026-12-16 (see the CPA 2019 row), but the config still cites an NCDRC order copy on a news site, so it must be re-pointed to the official source | https://livelaw.in/pdf_upload/ansal-housing-ltd-548838.pdf | 2026-11-28 | `config/legal/limitation.yaml` 1.0.0 | Provisional |
-| Consumer definition | Section 2(7) and its livelihood explanation. Official text now read: the explanation (a) covers goods bought and used exclusively for earning a livelihood by self-employment; clause (ii) on services excludes only use for any commercial purpose and the explanation does not mention services. The config still cites an India Code link that could not be opened | https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf | 2026-11-28 | `config/legal/consumer_status.yaml` 1.0.0 | Provisional |
-| Territorial jurisdiction criteria | Section 34(2)(a) to (d), District Commission only. Official text now read and the encoded criteria match, including the District Commission's permission condition in (b). State Commission territory is in s. 47(4) (not encoded). Section 58(2) is about Benches and is not a territorial rule. The config still cites an India Code link that could not be opened | https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf | 2026-11-28 | `config/legal/territorial.yaml` 1.0.0 | Provisional |
+| Limitation period | Section 69: two years from the cause of action; late complaints may be admitted if sufficient cause is shown and reasons are recorded. Checked against the official Gazette text (page 28 of the PDF); the owner spot-checked Section 69 in the corpus. The encoded wording is a close paraphrase | https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf | 2026-12-16 | `config/legal/limitation.yaml` 1.0.1 | Verified |
+| Consumer definition | Section 2(7) and its explanation. Checked against the official Gazette text (page 3 of the PDF); the owner spot-checked clause 7 of Section 2. For goods the definition excludes resale or any commercial purpose; for services it excludes any commercial purpose. Explanation (a) on self-employment livelihood is worded for goods and does not mention services, which version 1.1.0 records as a pointer | https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf | 2026-12-16 | `config/legal/consumer_status.yaml` 1.1.0 | Verified |
+| Territorial jurisdiction criteria | Section 34(2)(a) to (d), District Commission only. Checked against the official Gazette text (page 17 of the PDF); the owner spot-checked Section 34. The encoded criteria match, including the District Commission's permission condition in (b). State Commission territory is in s. 47(4) (not encoded). Section 58(2) is about Benches and is not a territorial rule | https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf | 2026-12-16 | `config/legal/territorial.yaml` 1.0.1 | Verified |
 | National Consumer Helpline details | 1915 and 1800-11-4000 (8 AM to 8 PM); WhatsApp and SMS 8800001915 | https://consumerhelpline.gov.in/public/about | 2026-12-13 | `config/templates/actions.yaml` 1.0.0 | Verified |
 | Legal notice not mandatory | A notice is customary but not a precondition to filing. Section 35 as enacted lists no notice requirement (read on 2026-12-16), but the rules were not checked. Stated in the action text, so it needs checking before release | https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf | 2026-12-16 | `config/templates/actions.yaml`, filing guide (Step 7.8) | Pending |
 | Consumer Protection Act, 2019 section text | All 107 sections parsed from the Gazette of India (Extraordinary) copy of 9 August 2019, original enacted text. The owner compared 16 sections line by line against the PDF (ss. 1, 2(7), 28, 34, 35, 36, 41, 47, 58, 65, 69, 72, 85, 94, 100, 107). The other 91 passed only the parser's structure checks (107 sections in order, every heading matched to its section, no page furniture in the text). Source file SHA-256 0ae7f82ab5b77d50087cd4cd2dd2dbc12755c0bdb31371fdefd042b020d50756 | https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf | 2026-12-16 | `config/legal/cpa2019_sections.json` 1.0.0 | Verified (16 of 107 sections checked line by line) |
@@ -46,19 +46,16 @@ it was verified, and which config file and version encode it.
 
 ## Open items from reading the official Act text
 
-1. **Re-point the three Provisional configs** (`limitation.yaml`, `territorial.yaml`,
-   `consumer_status.yaml`) to the Gazette copy, update their verification notes and
-   bump their versions. Their notes still say "re-verify in Step 2.1".
-2. **Fix `territorial.yaml` notes:** s. 58(2) is not a territorial rule; the State
-   Commission rule is s. 47(4).
-3. **Update `jurisdiction.yaml` notes:** the State tier basis is confirmed as
-   the proviso to s. 47(1)(a)(i).
-4. **Review wording for services:** the livelihood explanation covers goods only.
+1. **Update `jurisdiction.yaml` notes:** its verification notes still say the State
+   tier basis is "to be confirmed against the Act text in Phase 2". It is now
+   confirmed as the proviso to s. 47(1)(a)(i); the config should say so, with its
+   source and date, and its version should be bumped.
+2. **Review wording for services:** the livelihood explanation covers goods only.
    Check the messages in `consumer_status.py` and the entries in `actions.yaml`
    do not suggest the exception applies to services. The rule itself never
    decides eligibility.
-5. **Check amendments and the corrigendum** on India Code before the v1.0 release.
-6. **Corpus coverage:** spot-check more than 16 sections over time, starting with
+3. **Check amendments and the corrigendum** on India Code before the v1.0 release.
+4. **Corpus coverage:** spot-check more than 16 sections over time, starting with
    any section a draft cites.
 
 ## Change history
@@ -68,3 +65,4 @@ it was verified, and which config file and version encode it.
 | 2026-11-25 | Register created in Phase 0. No legal constants verified or encoded yet. |
 | 2026-12-13 | Added rows for the encoded legal configs from their recorded verification notes. Added the Provisional status and the National Consumer Helpline details. |
 | 2026-12-19 | Phase 2: registered the CPA 2019 corpus (16 of 107 sections checked line by line on 2026-12-16). Recorded what the official text confirmed for limitation, pecuniary tiers, territory and consumer status. Added the superseded-limits and amendments rows and the open-items list. |
+| 2026-12-19 | Re-pointed `limitation.yaml` (1.0.1), `territorial.yaml` (1.0.1) and `consumer_status.yaml` (1.1.0) to the Gazette text and moved their rows from Provisional to Verified. Corrected the territorial note on Section 58(2). Added the Section 2(7)(ii) services pointer. |

@@ -1,9 +1,9 @@
 # Territorial jurisdiction of the District Commission (candidate places).
 # Read by src/pukar/rules/territorial.py via config_loader.py.
 
-version: "1.0.0"
-source_url: "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
-verified_on: 2026-11-28
+version: "1.0.1"
+source_url: "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf"
+verified_on: 2026-12-16
 
 rule_name: "Consumer Protection Act, 2019, Section 34(2) (territorial jurisdiction of the District Commission)"
 basis: "Places connected to the opposite parties, to where the cause of action arose, and to the complainant"
@@ -30,11 +30,18 @@ criteria:
     text: "The complainant resides or personally works for gain in the district."
 
 verification_notes: >-
-  Section 34(2) checked on 2026-11-28 against a Delhi State Commission FAQ
-  (clauses a and b), a statute-text page (clauses c and d) and a legal-database
-  copy. The criteria text above is a close paraphrase, not a quotation. It has
-  NOT yet been read in the India Code PDF (source_url); re-verify in Step 2.1.
-  Territorial rules for State and National Commissions (reported as
-  Sections 47(4) and 58(2) in a secondary source) were not checked and are not
-  encoded. Court decisions on "carries on business", "branch office" and "cause
-  of action" are not applied; the rule only lists candidates.
+  Section 34(2)(a) to (d) checked on 2026-12-16 against the Gazette of India
+  (Extraordinary) copy of the Act of 9 August 2019, published by the Department
+  of Consumer Affairs (source_url; page 17 of that PDF; the same text is in
+  config/legal/cpa2019_sections.json, where the owner spot-checked it). The
+  criteria text above is a close paraphrase, not a quotation, and matches the
+  Act, including the condition in clause (b) that the District Commission gives
+  permission. This is the original enacted text; amendments and any corrigendum
+  have not been checked (see docs/LEGAL_SOURCES.md). The State Commission has
+  its own territorial rule in Section 47(4); it is not encoded. Section 58(2) is
+  about Benches of the National Commission and is not a territorial rule, and
+  the Act text has no territorial-limits clause for the National Commission
+  like Sections 34(2) or 47(4). Court decisions on "carries on business",
+  "branch office" and "cause of action" are not applied; the rule only lists
+  candidates. Version 1.0.0 (2026-11-28) relied on secondary copies; the
+  criteria and legal_basis text are unchanged.

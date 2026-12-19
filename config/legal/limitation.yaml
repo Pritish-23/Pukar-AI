@@ -1,9 +1,9 @@
 # Limitation period for filing a consumer complaint.
 # Read by src/pukar/rules/limitation.py via config_loader.py.
 
-version: "1.0.0"
-source_url: "https://livelaw.in/pdf_upload/ansal-housing-ltd-548838.pdf"
-verified_on: 2026-11-28
+version: "1.0.1"
+source_url: "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf"
+verified_on: 2026-12-16
 
 rule_name: "Consumer Protection Act, 2019, Section 69 (Limitation period)"
 basis: "Date on which the cause of action has arisen"
@@ -17,8 +17,13 @@ legal_basis:
   - "Section 69(2), Consumer Protection Act, 2019: a late complaint may be admitted if the Commission is satisfied there was sufficient cause for the delay and records its reasons. Whether delay is condoned is for the Commission to decide."
 
 verification_notes: >-
-  Section 69(1) wording checked on 2026-11-28 as quoted in an NCDRC order
-  (source_url) and in secondary explainers. This is NOT yet checked against
-  the official India Code text; Step 2.1 downloads the Act and Section 69 must
-  be re-verified then. The statute does not say which date the cause of action
-  arises on, which is why the limitation rule is three-valued.
+  Section 69(1) and 69(2) checked on 2026-12-16 against the Gazette of India
+  (Extraordinary) copy of the Act of 9 August 2019, published by the Department
+  of Consumer Affairs (source_url; page 28 of that PDF; the same text is in
+  config/legal/cpa2019_sections.json, where the owner spot-checked it). The
+  wording above is a close paraphrase of that text, not a quotation. This is
+  the original enacted text; amendments and any corrigendum have not been
+  checked (see docs/LEGAL_SOURCES.md). The statute does not say which date the
+  cause of action arises on, which is why the limitation rule is three-valued.
+  Version 1.0.0 (2026-11-28) relied on an NCDRC order copy and secondary
+  explainers; the period and the legal_basis text are unchanged.
