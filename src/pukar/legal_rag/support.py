@@ -97,7 +97,10 @@ class DenseRanker:
 
 
 def _stem(word: str) -> str:
-    """A tiny stemmer: enough to match 'replacing', 'replaced' and 'replace'."""
+    """Strip one common ending: 'replacing', 'replaced' and 'replaces' become 'replac'.
+
+    'replace' itself keeps its final 'e', so it does not match those three forms.
+    """
     for suffix in ("ing", "ed", "es", "s"):
         if len(word) > len(suffix) + 3 and word.endswith(suffix):
             return word[: -len(suffix)]
