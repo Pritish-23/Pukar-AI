@@ -52,7 +52,10 @@ _UNIT = (
     r"|दिन|महीने|महीना|साल|वर्ष|रुपये|लाख|करोड़))"
 )
 _PAREN = r"\(\s*([0-9]{1,3}[A-Za-z]?|[A-Za-z]{1,3})\s*\)"
-_ITEM = re.compile(rf"\s*(\d{{1,4}})(?!\d){_UNIT}((?:\s*{_PAREN})*)")
+# A section number with any attached letter ("43A", "69-A", "69क"). Dropping the letter
+# would read an invented Section 69A as the real Section 69.
+_NUMBER = r"\d{1,4}(?:(?:-?[A-Z]{1,2}|[a-z]|[क-घ])(?![A-Za-z\u0900-\u097F]))?"
+_ITEM = re.compile(rf"\s*({_NUMBER})(?!\d){_UNIT}((?:\s*{_PAREN})*)")
 _PAREN_TOKEN = re.compile(_PAREN)
 _CLAUSE_CONTINUATION = re.compile(r"\s*(?:,|and|or|और|तथा|या)\s*\(\s*([A-Za-z]{1,3})\s*\)", re.I)
 _POST_SUBSECTION = re.compile(
@@ -61,7 +64,7 @@ _POST_SUBSECTION = re.compile(
 )
 _POST_CLAUSE = re.compile(r"\s*,?\s*(?:clause|खंड|खण्ड)\s*\(\s*([A-Za-z]{1,3})\s*\)", re.I)
 _SEPARATOR = re.compile(r"\s*(?:,\s*(?:and|or)\s+|,|\band\b|\bor\b|&|तथा|और|\bव\b|या)\s*", re.I)
-_RANGE = re.compile(r"\s*(?:to|-|–|—|से)\s*(\d{1,4})(?!\d)", re.IGNORECASE)
+_RANGE = re.compile(rf"\s*(?:(?i:to)|-|–|—|से)\s*({_NUMBER})(?!\d)")
 _PRE_PARTS = re.compile(
     r"(?:(?:clause|खंड|खण्ड)\s*\(\s*([A-Za-z]{1,3})\s*\)\s*(?:of|के|की)?\s*)?"
     r"(?:(?:sub-?\s?section|उप-?धारा)\s*\(\s*(\d{1,3}[A-Za-z]?)\s*\)\s*(?:of|के|की)?\s*(?:the\s+)?)$",
@@ -274,15 +277,20 @@ def _read_items(text: str, head_end: int) -> tuple[list[_Item], int]:
         subsection, clauses = _parse_parens(match.group(2) or "")
         position = match.end()
         range_end = None if match.group(2) else _RANGE.match(text, position)
-        if range_end:
-            start, stop = int(match.group(1)), int(range_end.group(1))
-            if start < stop <= start + MAX_RANGE:
-                items.extend(_Item(str(n), None, []) for n in range(start, stop + 1))
+        first = _Item(match.group(1), subsection, list(clauses))
+        if range_end is None:
+            items.append(first)
+        else:
+            low, high = match.group(1), range_end.group(1)
+            if low.isdigit() and high.isdigit() and int(low) < int(high) <= int(low) + MAX_RANGE:
+                items.extend(_Item(str(n), None, []) for n in range(int(low), int(high) + 1))
                 position = range_end.end()
             else:
-                items.append(_Item(match.group(1), subsection, list(clauses)))
-        else:
-            items.append(_Item(match.group(1), subsection, list(clauses)))
+                items.append(first)
+                # A lettered end ("35 to 37A") cannot be expanded; check it on its own.
+                if not (low.isdigit() and high.isdigit()):
+                    items.append(_Item(high, None, []))
+                    position = range_end.end()
         extra = _read_clause_details(text, position, items[-1])
         position = extra
         separator = _SEPARATOR.match(text, position)
