@@ -31,4 +31,44 @@ Format: **Status** (Accepted / Open / Superseded) - **Context** - **Decision** -
 - **Decision:** Phases 0 to 5 are CPU-only and unaffected. Before Phase 6, check Unsloth's current docs for supported GPUs. If Pascal is unsupported, move the 1.7B debug run to Kaggle as well.
 - **Consequences:** Local use may be limited to GGUF inference. About 887 MiB of VRAM was already in use by other apps at check time.
 
-## D-005 Packaging:
+## D-005 Packaging: optional dependency groups
+- **Status:** Accepted (entry text written 2026-12-31 from `pyproject.toml`; it was missing)
+- **Context:** A failed voice, RAG or training install must not block the rules engine.
+- **Decision:** `src` layout, no base dependencies, and one optional group per concern (`core`, `dev`, `ingest`, `rag`, `graph`, `serve`, `pdf`, `eval`). Installed versions are pinned in `constraints.txt`. Training dependencies are to live in `training/requirements-train.txt`.
+- **Consequences:** Install with `pip install -e ".[core,dev]" -c constraints.txt`, adding groups as needed. CI installs `core`, `dev` and `ingest`, not `rag`.
+
+## D-006 Limitation date conventions
+- **Status:** Accepted (2026-12-05)
+- **Context:** Deadline arithmetic needs a fixed rule for equal dates and leap days.
+- **Decision:** A deadline equal to the reference date is within time. A 29 February start rolls back to 28 February when the target year is not a leap year. The reference date is always passed in.
+- **Consequences:** These are project conventions, covered by tests. They are not statements of how a Commission would decide.
+
+## D-007 Legal corpus source
+- **Status:** Accepted (2026-12-19)
+- **Context:** The build plan names India Code as the source. The corpus was built from the Gazette of India copy published by the Department of Consumer Affairs. The reason for this choice was not recorded.
+- **Decision:** Use the Gazette copy (original enacted text), with its URL and SHA-256 stored in the corpus metadata.
+- **Consequences:** Later amendments and any corrigendum are not applied. Check India Code before v1.0.
+
+## D-008 Retrieval index
+- **Status:** Accepted (2026-12-20)
+- **Context:** Retrieval has to handle English, Hindi and Hinglish queries over English Act text.
+- **Decision:** One chunk per sub-section, prefixed with section number and heading; `BAAI/bge-m3` embeddings; ChromaDB with cosine distance.
+- **Consequences:** The index is built locally and is not committed. Dense results are not reproduced in CI.
+
+## D-009 Citation verifier is closed-world
+- **Status:** Accepted (2026-12-24, extended 2026-12-30)
+- **Context:** A draft must not cite a provision that cannot be checked.
+- **Decision:** Only the Consumer Protection Act, 2019 corpus is accepted. A citation naming no statute is assumed to be this Act, with a warning. Letter suffixes are kept, so "69A" is unknown rather than read as 69.
+- **Consequences:** Valid citations of other statutes are rejected. Citations the parser fails to extract are not checked, so legal text must stay in templates.
+
+## D-010 Dense ranker for the support check
+- **Status:** Accepted (2026-12-30)
+- **Context:** On 100 drafts, dense rejected 50/50 bad and 5/50 valid; BM25 rejected 44/50 and 3/50. See `docs/BENCHMARKS.md`.
+- **Decision:** Use dense with the top-5 cut-off when the pipeline is wired (Phase 7). Do not tune the ranker or cut-off on these drafts.
+- **Consequences:** More false rejects, mostly Hinglish, which lead to regeneration or human review. Two other-statute drafts still pass the structural checks.
+
+## D-011 Adversarial test filename
+- **Status:** Accepted (2026-12-30)
+- **Context:** The plan names `tests/adversarial/test_citations.py`, which shares a filename with `tests/legal_rag/test_citations.py` and would clash under the current pytest setup.
+- **Decision:** Name it `test_citation_drafts.py`.
+- **Consequences:** Test filenames must stay unique across folders.
