@@ -55,8 +55,9 @@ it was verified, and which config file and version encode it.
    do not suggest the exception applies to services. The rule itself never
    decides eligibility.
 3. **Check amendments and the corrigendum** on India Code before the v1.0 release.
-4. **Corpus coverage:** spot-check more than 16 sections over time, starting with
-   any section a draft cites.
+4. **Corpus coverage:** spot-check more than 16 sections over time. Before the
+   notice templates are written (Phase 7), check Sections 2(10), 2(11), 37, 38
+   and 39 against the PDF, and any other section a template cites.
 
 ## Change history
 
@@ -66,3 +67,4 @@ it was verified, and which config file and version encode it.
 | 2026-12-13 | Added rows for the encoded legal configs from their recorded verification notes. Added the Provisional status and the National Consumer Helpline details. |
 | 2026-12-19 | Phase 2: registered the CPA 2019 corpus (16 of 107 sections checked line by line on 2026-12-16). Recorded what the official text confirmed for limitation, pecuniary tiers, territory and consumer status. Added the superseded-limits and amendments rows and the open-items list. |
 | 2026-12-19 | Re-pointed `limitation.yaml` (1.0.1), `territorial.yaml` (1.0.1) and `consumer_status.yaml` (1.1.0) to the Gazette text and moved their rows from Provisional to Verified. Corrected the territorial note on Section 58(2). Added the Section 2(7)(ii) services pointer. |
+| 2026-12-31 | Phase 2 close: checked the two 2026-12-19 entries against Git history (both committed that day). Named the sections to spot-check before Phase 7. No legal fact or status changed. |
