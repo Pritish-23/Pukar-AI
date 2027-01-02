@@ -72,3 +72,15 @@ Format: **Status** (Accepted / Open / Superseded) - **Context** - **Decision** -
 - **Context:** The plan names `tests/adversarial/test_citations.py`, which shares a filename with `tests/legal_rag/test_citations.py` and would clash under the current pytest setup.
 - **Decision:** Name it `test_citation_drafts.py`.
 - **Consequences:** Test filenames must stay unique across folders.
+
+## D-012 Numbers and money: ask rather than guess
+- **Status:** Accepted (2027-01-02)
+- **Context:** A wrong amount can change the pecuniary tier and would appear in a legal notice. Some spoken forms are ambiguous.
+- **Decision:** `parse_number` and `parse_amount` take one phrase, not a sentence, and return `None` when it is unclear. This includes "do chaar hazaar", "do lakh pachas" (often meant as 2,50,000), "sath" or "sat" (7 or 60), ranges and rough amounts. Money is `Decimal`, never float.
+- **Consequences:** More follow-up questions. The word lists are hand-written and have not yet been measured on real speech.
+
+## D-013 Only exact dates are accepted
+- **Status:** Accepted (2027-01-02)
+- **Context:** Dates drive the limitation and warranty checks, and spoken relative dates are often rounded or incomplete.
+- **Decision:** Accept full dates (numeric dates are read day first, two-digit years as 20xx), "aaj", "yesterday" and counts in days against the passed-in reference date. Weeks, months, years, dates without a year, bare "kal", impossible dates and future dates are `UNCERTAIN` with no value.
+- **Consequences:** The dialogue manager must ask for the date in these cases. "25 din se" is read as starting 25 days before the reference date.
